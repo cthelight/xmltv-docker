@@ -40,5 +40,12 @@ RUN curl -fsSLO "$SUPERCRONIC_URL" \
 COPY ./start.sh /usr/bin/start.sh
 RUN chmod a+x /usr/bin/start.sh
 
+# XMLTV tries to make .xmltv in either HOME or in the local dir.
+# Override both and make it world writable
+WORKDIR /workspace
+ENV HOME=/workspace
+RUN chmod a+rw .
+
+
 # Go
 ENTRYPOINT ["/usr/bin/start.sh"]
